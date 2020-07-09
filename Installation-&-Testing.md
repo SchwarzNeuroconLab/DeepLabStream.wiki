@@ -16,6 +16,39 @@ RAM: 32GB DDR4
 GPU: Nvidia GeForce GTX 1050 (3GB)
 ```
 
+## Testing
+
+To properly test your DeepLabStream installation, we included a testing script that you can run in three different modes. ```DeepLabStream.py``` allows you to test your cameras, your DeepLabcut installation,
+and to benchmark your DeepLabStream performance.
+
+1. Run the following command to test your cameras:
+```bash
+python DeepLabStream.py
+```
+
+2. Next, you can test how your DeepLabCut installation behaves and if you did correctly set the DeepLabCut path in the config:
+```bash
+python DeepLabStream.py --dlc-enabled
+```
+
+3. And finally you can benchmark your system automatically:
+```bash
+python DeepLabStream.py --dlc-enabled --benchmark-enabled
+```
+The stream would run until it gets 3000 analyzed frames (you can always stop it manually at any point, just press 'Q' while the stream window is in focus). 
+Then it will show you a detailed statistic of the overall performance timings, analysis timings, percentage of frames where it did lose tracking and your average FPS.
+ 
+#### Recording testing
+
+Additionally, you can test and see the results of the build-in video recorder. Run the following command to test it:
+```bash
+python DeepLabStream.py --recording-enabled
+```
+
+This will record the videofeed from the camera to your `OUTPUT_DIRECTORY`. You can also add this flag to any of the previously mentioned tests to check performance with recording enabled.
+
+Important note: **recording will always save only "raw" video, without analysis, with framerate as close to specified as possible**
+
 However, our recommended setup, with which we did achieve constant 30 FPS with a two camera setup at 848x480 resolution:
 ```
 CPU: Intel Core i7-9700K @ 3.60GHz
