@@ -1,4 +1,6 @@
 [Installation & Testing](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-&-Testing)
+
+[How to use DLStream GUI](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/How-to-use-DLStream)
  
 [Introduction](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Introduction)
 
