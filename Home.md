@@ -21,7 +21,3 @@ Here you will find everything that you need to get started with DLStream. Future
  ### 7. [Working with DLStream output](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Working-with-DLStream-output)
  
  ### 8. [Help there is an error!](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Help-there-is-an-error!)
-
-
-## License
-This project is licensed under the GNU General Public License v3.0. Note that the software is provided "as is", without warranty of any kind, expressed or implied. 
