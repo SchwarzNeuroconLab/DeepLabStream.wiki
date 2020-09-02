@@ -44,6 +44,13 @@ Although we recommend the wiki sections [My first experiment](https://github.com
 
   Similiar to SpeedTrigger, but checks whether the animal is slower then the user-defined threshold.
 
+
+### Combination triggers:
+
+* #### HeaddirectionROITrigger- Allocentric, ROI-based
+
+  A trigger that checks the headdirection angle and position/distance of an animal in relation to a reference point. Checks an angle window (e.g. 60° around   reference) and if a user-defined bodypart or a list of bodyparts is in the region defined by the user. The possible regions include circles, ellipses and rectangles.
+
 ## Output & Input:
 
 All `Trigger` modules have the same input and output, when engaged by the `Experiment`. `Trigger` modules are only initiated differently from each other.
