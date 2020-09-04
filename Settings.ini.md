@@ -22,7 +22,7 @@ This is the path to your output folder where the output video and csv file will 
 
 #### MULTIPLE_DEVICES = False
 
-This is an experimental setting in line with the above `Stream` setting. It allows the simulateous analysis of multiple streams. This will slow down DLStream and has not been fully incorporated yet into the experiment/trigger environment. It takes a boolean (True or False) and will allow the camera manager to acess multiple cameras. Note, that currently only cameras from the same type can be accessed simultaneously (`Pylon`, `RealSense`, or `Generic`).
+This is an experimental setting in line with the above `Stream` setting. It allows the simulateous analysis of multiple streams. This will slow down DLStream and has not been fully incorporated yet into the experiment/trigger environment. It takes a boolean (True or False) and will allow the camera manager to acess multiple cameras. Note, that currently only cameras from the same type can be accessed simultaneously (`Pylon`or `RealSense`).
 
 #### CAMERA_SOURCE = 2
 
