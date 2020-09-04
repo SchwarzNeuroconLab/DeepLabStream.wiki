@@ -71,7 +71,7 @@ If you installed it like a package with DeepLabCut's provided environment files,
 ```../anaconda3/envs/dlc-ubuntu-GPU/lib/python3.6/site-packages/deeplabcut```. Of course, the specific folder may vary.
 
 2. Change the `MODEL` variable to the name of your model, found in `../deeplabcut/pose_estimation_tensorflow/models` (`../deeplabcut/pose_estimation/models` for DLC v1.11) folder.
-if you are using DeepLabCut 2.0+ you first have to copy the model folder from the corresponding DLC project directory into the aforementioned pose estimation models folder.
+if you are using DeepLabCut 2.+ you first have to copy the model folder from the corresponding DLC project directory into the aforementioned pose estimation models folder.
 3. Change variables in the `[Streaming]` portion of the config to the most
    suitable for you:
 
@@ -80,7 +80,7 @@ if you are using DeepLabCut 2.0+ you first have to copy the model folder from th
     - STREAMS - (color, depth, infrared) choose this only for Intel RealSense cameras, otherwise leave this empty
     - OUTPUT_DIRECTORY - folder for data and video output
     - MULTIPLE_DEVICES - Set `True` if using multicamera setup, otherwise `False`
-    - VIDEO_SOURCE - if you are not using RealSense or Basler cameras, you need to choose the correct source for your camera manually. It should be recognized by openCV.
+    - CAMERA_SOURCE - if you are not using RealSense or Basler cameras, you need to choose the correct source for your camera manually. It should be recognized by openCV.
 
 #### Multicam support
 
@@ -130,7 +130,6 @@ pip install .
 If you wish to not use either Intel RealSense or Basler cameras, DeepLabStream can work with any camera supported by **opencv**.
 
 By default, DeepLabStream would try to open a camera from source 0 (like ```cv2.VideoCapture(0)```), but you can modify this and use a camera from any source.
-You just need to specify your desired video source in `settings.ini`. For this, add a new parameter `VIDEO_SOURCE = N` in the `[Streaming]` section, where N would be your desired video source, supported by **opencv**.
 Your resolution and framerate, described in the config would also apply, but beware that **opencv** does not always support every native camera resolution and/or framerate. Some experimenting might be required. 
 
 Very important note: **with this generic camera mode you will not be able to use multiple cameras!**
