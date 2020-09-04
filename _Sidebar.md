@@ -1,7 +1,9 @@
 [Installation & Testing](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-&-Testing)
 
 [How to use DLStream GUI](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/How-to-use-DLStream)
- 
+
+[Settings](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Settings.ini)
+
 [Introduction](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Introduction)
 
 [Out-of-the-Box](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-What-Triggers-are-available%3F)
