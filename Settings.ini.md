@@ -53,4 +53,8 @@ This boolean setting will automatically record a video output when you press `St
 
 #### VIDEO_SOURCE = /Offline_Test_video.avi
 
-This is the path to a video that you want to use for offline DLStream testing in `VideoAnalyzer.py` (A very usefull tool to test your experiments before actually starting them). Again, the full path (string) needs to be specified without `" "` or `' '`.
+This is the path to a video that you want to use for offline DLStream testing in DLStream or the `VideoAnalyzer.py` (A very usefull tool to test your experiments before actually starting them). Again, the full path (string) needs to be specified without `" "` or `' '`.
+
+#### VIDEO = True/False
+
+This boolean setting will force DLStream to use a prerecorded video specified in `VIDEO_SOURCE` as input and treat it like a camera stream. Note that it will take `FRAMERATE` and `RESOLUTION` to change the output framerate and resolution accordingly.
