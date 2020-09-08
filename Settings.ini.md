@@ -41,9 +41,14 @@ Again, the full name (string) needs to be specified without `" "` or `' '`.
 
 ### [Experiment]
 
-#### EXP_NUMBER = 1
+#### _EXP_NUMBER = 1_; Deprecated in versions > 1.1.1
 
-This number is directly linked to the `set_up_experiment()` function in `DeepLabStream.py`. If you added imported and added your experiment correctly, you can use the settings to pick the experiment that will be started using the GUI's `Start Experiment` feature.
+_This number is directly linked to the `set_up_experiment()` function in `DeepLabStream.py`. If you added imported and added your experiment correctly, you can use the settings to pick the experiment that will be started using the GUI's `Start Experiment` feature._
+
+#### EXP_NAME = ExampleExperiment
+
+This name directly referes to the `Experiment` module and selects the experiment that will be run when using DLStream. If you added imported and added your experiment correctly (Exact name), you can use the settings to pick the experiment that will be started using the GUI's `Start Experiment` feature.
+
 
 #### RECORD_EXP = True
 
