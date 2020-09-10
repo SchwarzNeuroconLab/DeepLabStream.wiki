@@ -229,7 +229,7 @@ If you worked with DeepLabCut in the past, you most likely have an idea how to f
 
 Yes? Congratulations, you got your first `Trigger` candidate!
 
-Look at the [MyFirstExperiment tutorial](MyFirstExperiment.md) to get an idea how to design your own experiment in DeepLabStream.
+Look at the [MyFirstExperiment tutorial](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment) to get an idea how to design your own experiment in DeepLabStream.
 
 
 ### Testing experiments offline
