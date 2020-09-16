@@ -2,6 +2,8 @@ This guide explains the different `Trigger` modules that DLStream comes with and
 
 If you have never used DLStream, make sure to check out: [Introduction to experiments](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Introduction). 
 
+If you want to directly design an experiment based on our out-of-the-box selection: [Click here!](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-Design-Experiments)
+
 If you are looking for some inspiration for your next DLStream powered experiment, look no further. 
 
 Although we recommend the wiki sections [My first experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment) and [Adapting an existing experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Adapting-an-existing-experiment-to-your-own-needs) if you want to directly dive into implementing your own experiment.
@@ -64,12 +66,15 @@ The function `MyTrigger.check_skeleton(skeleton)` has the output `response` whic
 
 ### Initializing a Trigger Module
 
-To initialize any `Trigger` module import the module from `/experiments/triggers.py` in the beginning of the script and initialize it by creating a variable like this:
+To initialize any `Trigger` module import the module from `/experiments/base/triggers.py` or `/experiments/custom/triggers.py` in the beginning of the script and initialize it by creating a variable like this:
 
 `
-from experiments.triggers import MyTrigger
+from experiments.custom.triggers import MyTrigger
 my_trigger = MyTrigger(parameter1, parameter2)
 `
 
 Note that each `Trigger` module has slightly different initialization parameters and you can use them to tune an already existing `Trigger` to your own needs.
-To learn how to implement any `Trigger` in an `Experiment`, check out the next guide: [Adapting an existing experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Adapting-an-existing-experiment-to-your-own-needs) or directly create your own experiment from scratch: [My first experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment)
+
+You can use these triggers within our out-of-the-box [experiment design](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-Design-Experiments)
+
+To learn how to implement any `Trigger` in a custom `Experiment`, check out the next guide: [Adapting an existing experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Adapting-an-existing-experiment-to-your-own-needs) or directly create your own experiment from scratch: [My first experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment)
