@@ -6,9 +6,11 @@
 
 [Introduction](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Introduction)
 
-[Out-of-the-Box](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-What-Triggers-are-available%3F)
+[Out-of-the-Box](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-Overview)
  
-[Designing experiments](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment)
+[Designing experiments](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-Design-Experiments)
+
+[Custom experiments](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment)
 
 [Adapting experiments](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Adapting-an-existing-experiment-to-your-own-needs)
 
