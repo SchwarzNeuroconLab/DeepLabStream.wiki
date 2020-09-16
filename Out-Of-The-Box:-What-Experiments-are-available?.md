@@ -1,0 +1,92 @@
+This guide explains the different `EXPERIMENT` modules that DLStream comes with and how to use them. 
+
+You can easily build these experiments by [designing an experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-Design-Experiments).
+If you have never used DLStream, make sure to check out: [Introduction to experiments](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Introduction).
+
+If you are looking for out-of-the-box modules for your next DLStream powered experiment, look no further. 
+
+If you want to create custom experiments, we recommend the wiki sections [My first experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment) and [Adapting an existing experiment](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Adapting-an-existing-experiment-to-your-own-needs).
+
+
+## Experiments
+
+### BaseConditionalExperiment
+
+Short discription: The BaseConditionalExperiment is a versatile experiment specifically created to allow conditional stimulation. It can be used with any trigger and -if sufficiently configured- is able to automatize stimulation on your device. It comes with the standard parameters:
+
+`INTERTRIAL_TIME` is the minimum time in seconds between each repetition. Note, that a new event is only triggered when the condition is True.
+
+`EXP_LENGTH` is the maximum amount of events, before the experiment is stopped, while `EXP_TIME` is the maximum time in seconds.
+
+![BaseConditionalExperiment](https://user-images.githubusercontent.com/44863941/93375516-8f1bdd80-f858-11ea-93d4-fcc4e2ba115d.png)
+
+#### Example Config:
+
+````
+[EXPERIMENT]
+BASE = BaseConditionalExperiment
+EXPERIMENTER = Example
+
+[BaseConditionalExperiment]
+TRIGGER = BaseRegionTrigger
+PROCESS = BaseProtocolProcess
+INTERTRIAL_TIME = 40
+EXP_LENGTH = 40
+EXP_TIME = 3600
+
+[BaseRegionTrigger]
+TYPE = circle
+CENTER = 550, 63
+RADIUS = 30
+BODYPARTS = neck
+DEBUG = False
+
+[BaseProtocolProcess]
+TYPE = switch
+STIMULATION = BaseStimulation
+
+[BaseStimulation]
+TYPE = NI
+PORT = Dev1/PFI6
+STIM_TIME = 3.5
+````
+
+### BaseOptogeneticExperiment
+
+Short discription: The BaseOptogeneticExperiment is an experiment specifically created to optogentically stimulate animals based on a conditional trigger (of your choice; e.g. the Callight experiment in our paper). Therefore, it uses same additional parameters, that are not specified in the BaseConditionalExperiment, such as mimumum/maximum stimulation time per event and maximum stimulation time in total.
+
+![BaseOptogeneticExperiment](https://user-images.githubusercontent.com/44863941/93375522-90e5a100-f858-11ea-9230-a850fea47190.png)
+
+
+#### Example Config:
+
+````
+[EXPERIMENT]
+BASE = BaseOptogeneticExperiment
+EXPERIMENTER = Example
+
+[BaseOptogeneticExperiment]
+TRIGGER = BaseRegionTrigger
+INTERTRIAL_TIME = 40
+MAX_STIM_TIME = 10
+MIN_STIM_TIME = 3
+MAX_TOTAL_STIM_TIME = 500
+EXP_TIME = 3600
+PROCESS = BaseProtocolProcess
+
+[BaseRegionTrigger]
+TYPE = circle
+CENTER = 550, 63
+RADIUS = 30
+BODYPARTS = neck
+DEBUG = False
+
+[BaseProtocolProcess]
+TYPE = switch
+STIMULATION = BaseStimulation
+
+[BaseStimulation]
+TYPE = NI
+PORT = Dev1/PFI6
+STIM_TIME = 3.5
+````
