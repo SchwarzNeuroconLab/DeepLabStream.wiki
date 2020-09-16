@@ -45,10 +45,18 @@ Again, the full name (string) needs to be specified without `" "` or `' '`.
 
 _This number is directly linked to the `set_up_experiment()` function in `DeepLabStream.py`. If you added imported and added your experiment correctly, you can use the settings to pick the experiment that will be started using the GUI's `Start Experiment` feature._
 
+#### EXP_ORIGIN = CUSTOM/BASE
+
+If you created a config file that utilizes a `base` experiment, you need to enter "BASE" here. This will allow you to load any Experiment directly from the config file by entering the name of it below. Note, that currently the config file needs to stay in the experiments/configs folder!
+If you want to use custom experiments, you need to enter "CUSTOM". This will allow you to import Experiments from experiments/custom/experiments by their name as before.
+
 #### EXP_NAME = ExampleExperiment
 
-This name directly referes to the `Experiment` module and selects the experiment that will be run when using DLStream. If you added imported and added your experiment correctly (Exact name), you can use the settings to pick the experiment that will be started using the GUI's `Start Experiment` feature.
+If EXP_ORIGIN = CUSTOM: This name directly referes to the `Experiment` module and selects the experiment that will be run when using DLStream. If you added imported and added your experiment correctly (Exact name). 
 
+If EXP_ORIGIN = BASE: This name directly referes to the config file (`.ini`) and will load the experiment specified with the parameters set in the file.
+
+You can use the settings to pick the experiment that will be started using the GUI's `Start Experiment` feature.
 
 #### RECORD_EXP = True
 
