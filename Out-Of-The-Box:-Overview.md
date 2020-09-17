@@ -12,7 +12,7 @@ Check out our available modules to get an idea what you can do:
 
 ### [Take a look at available trigger modules](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-What-Triggers-are-available%3F)
 
-### [Take a look at available trigger modules](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-What-Stimulations-are-available%3F)
+### [Take a look at available stimulation modules](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-What-Stimulations-are-available%3F)
 
 More to come...
 
