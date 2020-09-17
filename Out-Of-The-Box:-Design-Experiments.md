@@ -8,7 +8,7 @@ First the function: `design_experiment()`
 
 In your console of choice or IDE, run `python design_experiment.py`
 
-You will be asked to enter the base modules that can be used to design a basic experiment in DLStream. If you want you can even change all parameters for with the function.
+You will be asked to enter the base modules that can be used to design a basic experiment in DLStream. If you want you can even change all parameters of the experiment with the function.
 
 ![DesignExperiment2](https://user-images.githubusercontent.com/44863941/93374810-8971c800-f857-11ea-81d6-f54b1a642617.gif)
 
