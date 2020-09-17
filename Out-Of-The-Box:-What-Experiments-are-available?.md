@@ -90,3 +90,62 @@ TYPE = NI
 PORT = Dev1/PFI6
 STIM_TIME = 3.5
 ````
+
+### BaseTrialExperiment
+
+Short discription: The BasTrialExperiment is an experiment specifically created to allow trial/task based experiments. A primary `TRIGGER` is used to initiate trials/task events in which an animal is presented with a `STIMULATION`, while a secondary `TRIGGER` (TRIAL_TRIGGER) is checking if the animal succeeds in a preset time after/during the stimulation (e.g. going to a reward location). It uses several new parameters that are explained below.
+
+`TRIAL_NAME` is the name of the trial, which will be used to output trial information in the csv file.
+
+`TRIAL_TRIGGER` is the trigger used within the trial to measure success or reaction during `TRIAL_TIME`
+
+`TRIAL_TIME` is the time in seconds that limits the time the animal has to successfully "react" to the stimulus measured by `TRIAL_TRIGGER`
+
+`STIMULUS_TIME` is the time in seconds that a `STIMULATION` is run. This is typically used in combination with `BaseStimulation` where a stimulation can be turned off and on with a TTL signal.
+
+`RESULT_FUNC` (any/all) is a function that is used after `TRIAL_TIME` has passed and decides wheter any TRUE result from the `TRIAL_TRIGGER` will  return as a success or if "all" frames during the time have to be TRUE. In theory this can be adapted to any function, but currently DLStream is only offering the two. Reach out if you are interested in other.
+
+`EXP_COMPLETION` is the number of successful trials before the experiment ends automatically. Note, that this cannot be higher than the `EXP_LENGTH` parameter, that limits the total number of trials.
+
+![BaseTrialExperiment](https://user-images.githubusercontent.com/44863941/93453228-b4046500-f8d9-11ea-93f7-69ef2d6bba1b.png)
+
+````
+[EXPERIMENT]
+BASE = BaseTrialExperiment
+EXPERIMENTER = Example
+
+[BaseTrialExperiment]
+TRIGGER = BaseScreenTrigger
+PROCESS = BaseProtocolProcess
+INTERTRIAL_TIME = 40
+TRIAL_NAME = Trial
+TRIAL_TRIGGER = BaseRegionTrigger
+TRIAL_TIME = 10
+STIMULUS_TIME = 10
+RESULT_FUNC = any
+EXP_LENGTH = 40
+EXP_COMPLETION = 20
+EXP_TIME = 6000
+
+[BaseScreenTrigger]
+ANGLE = 60
+DIRECTION = North
+BODYPARTS = nose, neck
+DEBUG = False
+
+[BaseProtocolProcess]
+TYPE = trial
+STIMULATION = ScreenStimulation
+
+[ScreenStimulation]
+TYPE = image
+STIM_PATH = PATH_TO_IMAGE
+BACKGROUND_PATH = PATH_TO_BACKGROUND
+
+[BaseRegionTrigger]
+TYPE = circle
+CENTER = 550, 63
+RADIUS = 30
+BODYPARTS = neck
+DEBUG = False
+````
