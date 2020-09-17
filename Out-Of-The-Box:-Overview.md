@@ -2,6 +2,9 @@
 
 DLStream comes with a set of prebuild `base` modules/templates that can be used to design experiments. Check out the pages below to get started:
 
+![Outofthebox_desing](https://user-images.githubusercontent.com/44863941/93474564-cb524b00-f8f7-11ea-90f2-9ab2706c8193.png)
+
+
 ### [Use the DLStream design function](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-Design-Experiments)
 
 You can configure your experiment using a combination of our `base` modules. NO CODING REQUIRED.
