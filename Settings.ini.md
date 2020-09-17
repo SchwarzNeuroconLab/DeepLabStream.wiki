@@ -71,3 +71,13 @@ This is the path to a video that you want to use for offline DLStream testing in
 #### VIDEO = True/False
 
 This boolean setting will force DLStream to use a prerecorded video specified in `VIDEO_SOURCE` as input and treat it like a camera stream. Note that it will take `FRAMERATE` and `RESOLUTION` to change the output framerate and resolution accordingly.
+
+### [IPWEBCAM]
+
+#### PORT = 5555
+
+Specifiy the port, that is used to connect both computers. See [SmoothStream](https://github.com/CT83/SmoothStream) for additional details, how to set this up.
+
+#### IPWEBCAM = True/False
+
+This boolean setting will force DLStream to use a webcam connected to DLStream via network. DLStream will wait for input from that stream even if it is not running, so make sure that your webcam/computer on the other side is streaming. Note that it will take `FRAMERATE` and `RESOLUTION` to change the output framerate and resolution accordingly.
