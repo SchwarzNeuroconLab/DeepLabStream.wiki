@@ -142,8 +142,11 @@ If you wish to use a generic webcam connected to a computer on your network (rat
 
 If you wish to use a prerecorded Video as input for DLStream, you can use the setting parameters in the `[Video]` section for it. Note, that `VIDEO = True` will overwrite any camera input.
 
+## Stimulation and GPIO output
 
+Currently, DLStream supports NI, Raspberry PI and Arduino Boards for GPIO output to trigger stimulation from external devices. 
 
+Check out the [OUT-OF-THE-BOX](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-What-Stimulations-are-available%3F) section to see how to set up those devices.
 
 ## Testing
 
