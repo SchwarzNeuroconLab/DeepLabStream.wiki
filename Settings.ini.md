@@ -1,5 +1,6 @@
 Here we will explain the parameters and configurations that you can set in `settings.ini`
 
+## User Settings
 
 ### [Streaming]
 
@@ -12,21 +13,26 @@ In case of a `RealSense` or `Generic` camera it will directly change the output 
 
 Similiar to resolution the framerate is directly altering the output on the device level (`RealSense` and `Generic`). Unfortunately, `Pylon` cameras can only be configured "easily" with the PylonViewer. Note: If you want to achieve lowest latency with DLStream performance, you might need to increase the camera framerate beyond DLStreams actual performance. This will allow you to get out these extra milliseconds, but you might end up in an uneven framerate (e.g. 33). Nothing to worry though! DLStream is saving the time between two frames in the output, so that you always have a time reference.
 
-#### STREAMS = color, depth, infrared
-
-In its core DLStream was developed to incorporate multiple streams/cameras in the same framework. Therefore, we developed DLStream to use all available input from a `RealSense` camera (depth, color and infrared). For all other cameras, this setting is useless. If you are interested in utilizing your `RealSense` camera, reach out to us.
-
 #### OUTPUT_DIRECTORY = /Output
 
 This is the path to your output folder where the output video and csv file will be stored. The path (string) needs to be specified without `" "` or `' '`.
 
-#### MULTIPLE_DEVICES = False
-
-This is an experimental setting in line with the above `Stream` setting. It allows the simulateous analysis of multiple streams. This will slow down DLStream and has not been fully incorporated yet into the experiment/trigger environment. It takes a boolean (True or False) and will allow the camera manager to acess multiple cameras. Note, that currently only cameras from the same type can be accessed simultaneously (`Pylon`or `RealSense`).
-
-#### CAMERA_SOURCE = 2
+#### CAMERA_SOURCE = 0
 
 A number (int) usually between 0-10 that specifies the camera that OpenCv should access if multiple cameras are connected. Unfortunately, this number is not directly linked to the USB port number or starting at 0 and then increasing so that 3 cameras would be 0, 1 and 2. But before you get angry at the weird source naming, if you only have one camera DLStream will find it automatically (Yeah!).
+
+#### STREAMING_SOURCE= camera/ipwebcam/video
+
+Use this to select a video input source.
+
+If STREAMING_SOURCE= camera: A camera connected to the computer will be used (usual way)
+
+
+If STREAMING_SOURCE= ipwebcam: A webcam connected via network or internet will be used as input. Make sure to configure this correctly in all other steps.
+
+
+If STREAMING_SOURCE= video: The video specified in VIDEO_PATH will be used a simulated input stream with FRAMERATE fps. Very usefull to test experiments or triggers on prerecorded footage!
+
 
 ### [DeepLabCut]
 
@@ -68,16 +74,29 @@ This boolean setting will automatically record a video output when you press `St
 
 This is the path to a video that you want to use for offline DLStream testing in DLStream or the `VideoAnalyzer.py` (A very usefull tool to test your experiments before actually starting them). Again, the full path (string) needs to be specified without `" "` or `' '`.
 
-#### VIDEO = True/False
+#### VIDEO = True/False DEPRECATED! See STREAMING_SOURCE FOR MORE INFO
 
 This boolean setting will force DLStream to use a prerecorded video specified in `VIDEO_SOURCE` as input and treat it like a camera stream. Note that it will take `FRAMERATE` and `RESOLUTION` to change the output framerate and resolution accordingly.
 
 ### [IPWEBCAM]
 
-#### PORT = 5555
-
-Specifiy the port, that is used to connect both computers. See [SmoothStream](https://github.com/CT83/SmoothStream) for additional details, how to set this up.
-
-#### IPWEBCAM = True/False
+#### IPWEBCAM = True/False DEPRECATED! See STREAMING_SOURCE FOR MORE INFO
 
 This boolean setting will force DLStream to use a webcam connected to DLStream via network. DLStream will wait for input from that stream even if it is not running, so make sure that your webcam/computer on the other side is streaming. Note that it will take `FRAMERATE` and `RESOLUTION` to change the output framerate and resolution accordingly.
+
+
+## Advanced Settings
+You can ignore these settings if you are a regular user.
+
+#### STREAMS = color, depth, infrared
+
+In its core DLStream was developed to incorporate multiple streams/cameras in the same framework. Therefore, we developed DLStream to use all available input from a `RealSense` camera (depth, color and infrared). For all other cameras, this setting is useless. If you are interested in utilizing your `RealSense` camera, reach out to us.
+
+
+#### MULTIPLE_DEVICES = False
+
+This is an experimental setting in line with the above `Stream` setting. It allows the simulateous analysis of multiple streams. This will slow down DLStream and has not been fully incorporated yet into the experiment/trigger environment. It takes a boolean (True or False) and will allow the camera manager to acess multiple cameras. Note, that currently only cameras from the same type can be accessed simultaneously (`Pylon`or `RealSense`).
+
+#### PORT = 5555
+
+Specifiy the port for the ipwebcam, that is used to connect both computers. See [SmoothStream](https://github.com/CT83/SmoothStream) for additional details, how to set this up.
