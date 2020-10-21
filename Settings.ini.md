@@ -1,4 +1,4 @@
-Here we will explain the parameters and configurations that you can set in `settings.ini`
+Here we will explain the parameters and configurations that you can set in `settings.ini` and `utils/advanced_settings.ini`
 
 ## User Settings
 
