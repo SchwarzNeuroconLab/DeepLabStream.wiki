@@ -25,7 +25,28 @@ GPU: Nvidia GeForce RTX 2080 (12GB)
 
 ### Preparations
 
-In short, you need to be able to run DeepLabCut on your system before installing and running DeepLabStream.
+In short, you need to be able to run DeepLabCut and/or DeepPoseKit on your system before installing and running DeepLabStream.
+
+DeepLabStream was originally designed with [DeepLabCut v1.11](https://github.com/AlexEMG/DeepLabCut/blob/1.11/docs/installation.md) in mind, but for the ease of installation and future-proofing we recommend current [DeepLabCut 2.x](https://github.com/AlexEMG/DeepLabCut) ([Nath, Mathis et al, 2019](https://www.nature.com/articles/s41596-019-0176-0)) if you are interested in the newest versions of DLC, [DLC-LIVE](https://github.com/DeepLabCut/DeepLabCut-live) if you want a simple setup using DLC based networks and [DeepPoseKit](https://github.com/jgraving/DeepPoseKit) if you are interested in any DeepPoseKit networks (StackedDenseNet, StackedHourGlass) or LEAP. 
+All versions and networks trained with them worked fine within our tests.
+
+Using [DeepLabCut-Live](https://github.com/DeepLabCut/DeepLabCut-live):
+
+If you want to use DLC-Live based networks (meaning networks exported to work with DLC-Live) please install the dlclive package along with tensorflow:
+
+```
+pip install deeplabcut-live
+```
+
+Using [DeepPoseKit](https://github.com/jgraving/DeepPoseKit):
+
+If you want to use DeepPoseKit derived networks (meaning networks trained and exported by DeepPoseKit: StackedDenseNet, StackedHourGlass or LEAP) please install the deepposekit package along with tensorflow:
+
+```
+pip install deepposekit
+```
+
+Using the originial DeepLabCut:
 
 [Here](https://github.com/AlexEMG/DeepLabCut/blob/master/docs/installation.md) is a full instruction by DeepLabCut,
 but we will provide a short version/checklist below.
@@ -47,8 +68,6 @@ Otherwise, skip this step;
 or [this](https://towardsdatascience.com/installing-tensorflow-with-cuda-cudnn-and-gpu-support-on-windows-10-60693e46e781) (Windows) manual. 
 The latter also provides a great overview of the whole process with the previous six steps.
 
-DeepLabStream was originally designed with [DeepLabCut v1.11](https://github.com/AlexEMG/DeepLabCut/blob/1.11/docs/installation.md) in mind, but for the ease of installation and future-proofing we recommend current [DeepLabCut 2.x](https://github.com/AlexEMG/DeepLabCut) ([Nath, Mathis et al, 2019](https://www.nature.com/articles/s41596-019-0176-0)) . Both versions and networks trained with them worked fine within our tests.
-
 ### DeepLabStream installation
 
 The easiest way of installing DeepLabStream would be the following:
@@ -60,27 +79,38 @@ git clone https://github.com/SchwarzNeuroconLab/DeepLabStream.git
 cd DeepLabStream
 pip install -r requirements.txt
 ```
+You still need to install DeepPoseKit, DLC-live or DLC including tensorflow on top of this!
 
 #### Config editing
 
-You need to modify the DeepLabStream config in `settings.ini`  after installation to specify with which model and DeepLabCut folder it will work.
+You need to modify the DeepLabStream config in `settings.ini`  after installation to specify with which model it will work.
 
-1. Change `DLC_PATH` variable to wherever your DeepLabCut installation is.
+1. Change variables in the `[Streaming]` portion of the config to the most
+   suitable for you:
+
+    - RESOLUTION - choose the resolution, supported by your camera and network
+    - FRAMERATE - choose the framerate, supported by your camera
+    - OUTPUT_DIRECTORY - folder for data and video output
+    - CAMERA_SOURCE - if you are not using RealSense or Basler cameras, you need to choose the correct source for your camera manually. It should be recognized by openCV.
+    - STREAMING_SOURCE - you can use "camera", "ipwebcam" or "video" to select your input source
+2. Change the variables in the `[Pose Estimation]` portion of the config to select your network choice 
+
+
+    - MODEL_ORIGIN = possible origins are `DLC`, `DLC-LIVE`, `MADLC`, `DEEPPOSEKIT`
+    - MODEL_PATH = The full path to the exported model (DLC-LIVE, DEEPPOSEKIT) or folder of your DLC installation (see below)
+    - MODEL_NAME = Name of the model you want to use. Only necessary for original DLC and for benchmarking.
+    - ALL_BODYPARTS = used in DLC-LIVE and DeepPoseKit for now to create posture (has to be in right order!);
+       if left empty or to short,  auto-naming will be enabled in style bp1, bp2 ...
+
+For original DLC and early DLStream versions:
+
+1. Change `MODEL_PATH` (early: `DLC_PATH`) variable to wherever your DeepLabCut installation is.
  
 If you installed it like a package with DeepLabCut's provided environment files, it would be approximately here in your Anaconda environment:
 ```../anaconda3/envs/dlc-ubuntu-GPU/lib/python3.6/site-packages/deeplabcut```. Of course, the specific folder may vary.
 
-2. Change the `MODEL` variable to the name of your model, found in `../deeplabcut/pose_estimation_tensorflow/models` (`../deeplabcut/pose_estimation/models` for DLC v1.11) folder.
+2. Change the `MODEL_NAME` (early: `MODEL`) variable to the name of your model, found in `../deeplabcut/pose_estimation_tensorflow/models` (`../deeplabcut/pose_estimation/models` for DLC v1.11) folder.
 if you are using DeepLabCut 2.+ you first have to copy the model folder from the corresponding DLC project directory into the aforementioned pose estimation models folder.
-3. Change variables in the `[Streaming]` portion of the config to the most
-   suitable for you:
-
-    - RESOLUTION - choose the resolution, supported by your camera
-    - FRAMERATE - choose the framerate, supported by your camera
-    - STREAMS - (color, depth, infrared) choose this only for Intel RealSense cameras, otherwise leave this empty
-    - OUTPUT_DIRECTORY - folder for data and video output
-    - MULTIPLE_DEVICES - Set `True` if using multicamera setup, otherwise `False`
-    - CAMERA_SOURCE - if you are not using RealSense or Basler cameras, you need to choose the correct source for your camera manually. It should be recognized by openCV.
 
 #### Multicam support
 
