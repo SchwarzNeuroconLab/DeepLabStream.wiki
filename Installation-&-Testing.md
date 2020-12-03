@@ -240,9 +240,9 @@ Tensorflow 1.* does not support CUDA 11
 10. Change your `predict.py` file in deeplabcut-core (see [Multicam support](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-%26-Testing/_edit#multicam-support) to locate this file) to:
 ```
 sess = TF.Session()
-    gpus = tf.config.experimental.list_physical_devices(device_type='GPU')
-    for gpu in gpus:
-        tf.config.experimental.set_memory_growth(gpu, True)
+gpus = tf.config.experimental.list_physical_devices(device_type='GPU')
+for gpu in gpus:
+    tf.config.experimental.set_memory_growth(gpu, True)
 ```
 11. Install it as a package from local repo (`cd` to repo folder, then `pip install -e .`)
 12. Change imports of DLC in `poser.py` to `deeplabcutcore`:
