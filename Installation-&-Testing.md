@@ -211,3 +211,50 @@ This will record the videofeed from the camera to your `OUTPUT_DIRECTORY`. You c
 
 Important note: **recording will always save only "raw" video, without analysis, with framerate as close to specified as possible**
 
+## Tensorflow 2.* and RTX 30XX support for DLC
+
+#### The problem
+
+DLC (both versions 1.x and 2.x) only support tensorflow 1.*
+
+Newer GPUs 30XX series do not support CUDA 10, only 11
+
+Tensorflow 1.* does not support CUDA 11
+
+#### The solution
+
+(!) This solution is working on the moment of writing (03.12.2020) and subject to change in the future
+
+1. Uninstall `tensorflow 1.*` and `tensorflow-gpu 1.*`
+2. Uninstall `CUDA 10`
+3. Uninstall `cudnn 7.*` or earlier
+
+    (!) These steps above are applicable for conda env with cudatoolkit and cudnn as well. Check that your `conda list` does not return anything related to `CUDA`, `cudnn` or `tensorflow`.
+
+4. Install `CUDA 11.1`
+5. Download `cudnn 11.1` and place all files from there according to the instruction
+6. Go to `\CUDA\v11.1\bin`, copy file `cusolver64_11.dll`, paste it in the same directory, rename it to `cusolver64_10.dll`
+7. `pip install tf-nightly-gpu`
+8. `pip install tf_slim`
+9. Clone alpha version of DLC with support of tensorflow 2.* from [here](https://github.com/DeepLabCut/DeepLabCut-core/tree/tf2.2alpha)
+10. Change your `predict.py` file in deeplabcut-core (see [Multicam support](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-%26-Testing/_edit#multicam-support) to locate this file) to:
+```
+sess = TF.Session()
+    gpus = tf.config.experimental.list_physical_devices(device_type='GPU')
+    for gpu in gpus:
+        tf.config.experimental.set_memory_growth(gpu, True)
+```
+11. Install it as a package from local repo (`cd` to repo folder, then `pip install -e .`)
+12. Change imports of DLC in `poser.py` to `deeplabcutcore`:
+```
+import deeplabcutcore.pose_estimation_tensorflow.nnet.predict as predict
+from deeplabcutcore.pose_estimation_tensorflow.config import load_config
+```
+13. Check if your GPU is enabled in tensorflow in python console:
+```
+import tensorflow as tf
+tf.test.is_gpu_available(cuda_only=False,min_cuda_compute_capability=None)
+```
+It should end in `True`
+
+After that your installation of DeepLabStream should work with tensorflow 2.* and CUDA 11, utilizing your GPU properly.
