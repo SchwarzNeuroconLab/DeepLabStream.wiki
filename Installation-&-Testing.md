@@ -237,7 +237,7 @@ Tensorflow 1.* does not support CUDA 11
 7. `pip install tf-nightly-gpu`
 8. `pip install tf_slim`
 9. Clone alpha version of DLC with support of tensorflow 2.* from [here](https://github.com/DeepLabCut/DeepLabCut-core/tree/tf2.2alpha)
-10. Change your `predict.py` file in deeplabcut-core (see [Multicam support](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-%26-Testing/_edit#multicam-support) to locate this file) to:
+10. Change your `predict.py` file in deeplabcut-core (see [Multicam support](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-&-Testing#multicam-support) to locate this file) to:
 ```
 sess = TF.Session()
 gpus = tf.config.experimental.list_physical_devices(device_type='GPU')
