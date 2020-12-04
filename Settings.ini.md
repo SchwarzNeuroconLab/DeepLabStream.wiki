@@ -33,17 +33,36 @@ If STREAMING_SOURCE= ipwebcam: A webcam connected via network or internet will b
 
 If STREAMING_SOURCE= video: The video specified in VIDEO_PATH will be used a simulated input stream with FRAMERATE fps. Very usefull to test experiments or triggers on prerecorded footage!
 
+### [Pose Estimation] for versions > v1.2:
 
-### [DeepLabCut]
 
-#### DLC_PATH = /DeepLabCut/deeplabcut
+#### MODEL_ORIGIN = possible origins are `DLC`, `DLC-LIVE`, `MADLC`, `DEEPPOSEKIT`
 
-This is the path to your deeplabcut folder where the neural network of your choice should be stored. Note, that this not the project folder where in the current version of DLC the network was trained. If you have a DLC version > 1.11 (and there is no reason currently to not have it), you will need to copy your network into the model folder in your DLC path. This will change once we incorporated DLC-Live, so stay tuned. Again, the full path (string) needs to be specified without `" "` or `' '`.
+This setting will change what pose estimation network source DLStream is expecting. The standard way is DLC, all other options are currently a beta release! See [Installation & Testing](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-&-Testing) to see further details on integrating other network sources into DLStream!
+Note: The distinction between maDLC and DLC is if you have trained a multiple animal network, not if you are using the newest version of DLC!
 
-#### MODEL = Your_network_name
+#### MODEL_PATH = The full path to the exported model (DLC-LIVE, DEEPPOSEKIT) or folder of your DLC installation (see DLC_PATH)
 
-This is the full name (string) of your dlc trained neural network within the model folder of your dlc path. Note: If you want to be able to quickly switch between models (without copy+pasting the names all the time), you can use `;` to comment the unused lines like this `;MODEL = not_used_network`.
-Again, the full name (string) needs to be specified without `" "` or `' '`.
+For standard DLC (and maDLC) please continue to use the Deeplabcut/deeplabcut folder within your DLC installation path (not the model folder). For any exported model (DPK, DLC-LIVE etc.) please use the direct path to the model. 
+
+#### MODEL_NAME = Name of the model you want to use. 
+
+For standard DLC and maDLC it is necessary to specify the name of the model. Additionally this parameter will be used for benchmarking.
+
+#### ALL_BODYPARTS = used in DLC-LIVE and DeepPoseKit for now to create posture (has to be in right order!); if left empty or too short,  auto-naming will be enabled in style bp1, bp2 ...
+
+Current DLC-Live and DPK models do not export body part names, which are necessary for DLStream postures. Therefore the pose estimation will be converted with this parameter. Note that incomplete naming will result in auto-naming (bp1, bp2...)
+
+### _[DeepLabCut]_ ONLY VERSIONS <v1.3
+
+#### _DLC_PATH = /DeepLabCut/deeplabcut_
+
+_This is the path to your deeplabcut folder where the neural network of your choice should be stored. Note, that this not the project folder where in the current version of DLC the network was trained. If you have a DLC version > 1.11 (and there is no reason currently to not have it), you will need to copy your network into the model folder in your DLC path. This will change once we incorporated DLC-Live, so stay tuned. Again, the full path (string) needs to be specified without `" "` or `' '`._
+
+#### _MODEL = Your_network_name_
+
+_This is the full name (string) of your dlc trained neural network within the model folder of your dlc path. Note: If you want to be able to quickly switch between models (without copy+pasting the names all the time), you can use `;` to comment the unused lines like this `;MODEL = not_used_network`.
+Again, the full name (string) needs to be specified without `" "` or `' '`._
 
 ### [Experiment]
 
