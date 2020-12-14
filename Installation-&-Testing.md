@@ -28,7 +28,16 @@ GPU: Nvidia GeForce RTX 2080 (12GB)
 In short, you need to be able to run DeepLabCut and/or DeepPoseKit on your system before installing and running DeepLabStream.
 
 DeepLabStream was originally designed with [DeepLabCut v1.11](https://github.com/AlexEMG/DeepLabCut/blob/1.11/docs/installation.md) in mind, but for the ease of installation and future-proofing we recommend current [DeepLabCut 2.x](https://github.com/AlexEMG/DeepLabCut) ([Nath, Mathis et al, 2019](https://www.nature.com/articles/s41596-019-0176-0)) if you are interested in the newest versions of DLC, [DLC-LIVE](https://github.com/DeepLabCut/DeepLabCut-live) if you want a simple setup using DLC based networks and [DeepPoseKit](https://github.com/jgraving/DeepPoseKit) if you are interested in any DeepPoseKit networks (StackedDenseNet, StackedHourGlass) or LEAP. 
-All versions and networks trained with them worked fine within our tests.
+All versions and networks trained with them worked fine within our tests. For installation of your pose estimation of choice, please also refer to the main GitHub pages of the original package. Links are below in each section.
+
+#### WE RECOMMEND USING DIFFERENT ENVIRONMENTS FOR EACH POSE ESTIMATION NETWORK PROVIDER!
+
+General tip: If you have not yet gone through the steps of installing tensorflow, a simple solution (if you are on windows and use anaconda environments) is to install the tensorflow version of choice by simply using:
+
+```
+conda install tensorflow-gpu==VERSION.NUMBER
+```
+This will install tensorflow alongside with CUDA and cudnn (which are necessary to use tensorflow with your GPU) inside the environment. Be aware that not all pose estimation network providers have the same tensorflow requirements, so installing them in seperate environments will save you alot of headaches...
 
 Using [DeepLabCut-Live](https://github.com/DeepLabCut/DeepLabCut-live):
 
