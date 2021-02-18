@@ -60,6 +60,9 @@ Sometimes pd.read_csv will not read empty rows correctly (due to an issue with m
 In the future, we plan to release a few utitility scripts that will help you to process results obtained from DeepLabStream. Until then I hope that this short introduction proofs usefull!
 
 
+# Growing utility script repo:
+
+## Check out [Dlstream Utils](https://github.com/SchwarzNeuroconLab/dlstream_utils) to get some useful utility scripts.
 
 
 
