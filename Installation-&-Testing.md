@@ -41,8 +41,9 @@ Using [SLEAP](https://github.com/murthylab/sleap):
 Due to SLEAP's dependencies, we recommend to install DLStream on top of SLEAP rather then the other way around. We had reports of conflicting versions of OpenCV that get resolved by this.
 
 ```
-pip install sleap
+pip install sleap==1.1.0a10
 ```
+You will need at least this version for DLStream, once the full release of SLEAP 1.1 is done, use the new version.
 
 Installing Tensorflow (necessary for DLC, DPK, DLC-Live):
 
