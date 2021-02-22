@@ -1,7 +1,7 @@
 ### Hardware requirements
 
-Your hardware, obviously, should be in compliance with DeepLabCut requirements to be able to run DeepLabStream. 
-But DeepLabStream also requires more processing power than DeepLabCut to be easy and convenient to use.
+Your hardware, obviously, should be in compliance with DeepLabCut/SLEAP/DPK requirements to be able to run DeepLabStream. 
+But DeepLabStream also requires more processing power than DeepLabCut/SLEAP/DPK to be easy and convenient to use.
 We are really **not** recommending using this software without GPU, even though DeepLabCut supports this.
 
 In general, you need:
@@ -25,14 +25,26 @@ GPU: Nvidia GeForce RTX 2080 (12GB)
 
 ### Preparations
 
-In short, you need to be able to run DeepLabCut and/or DeepPoseKit on your system before installing and running DeepLabStream.
+In short, you need to be able to run DeepLabCut/DeepPoseKit/SLEAP on your system before installing and running DeepLabStream.
 
-DeepLabStream was originally designed with [DeepLabCut v1.11](https://github.com/AlexEMG/DeepLabCut/blob/1.11/docs/installation.md) in mind, but for the ease of installation and future-proofing we recommend current [DeepLabCut 2.x](https://github.com/AlexEMG/DeepLabCut) ([Nath, Mathis et al, 2019](https://www.nature.com/articles/s41596-019-0176-0)) if you are interested in the newest versions of DLC, [DLC-LIVE](https://github.com/DeepLabCut/DeepLabCut-live) if you want a simple setup using DLC based networks and [DeepPoseKit](https://github.com/jgraving/DeepPoseKit) if you are interested in any DeepPoseKit networks (StackedDenseNet, StackedHourGlass) or LEAP. 
+DeepLabStream was originally designed with [DeepLabCut v1.11](https://github.com/AlexEMG/DeepLabCut/blob/1.11/docs/installation.md) in mind and also works with newer versions (e.g. maDLC), but for the ease of installation and comparability we recommend [DLC-LIVE](https://github.com/DeepLabCut/DeepLabCut-live) if you want a simple setup using DLC based networks and [SLEAP](https://github.com/murthylab/sleap) if you are interested in multiple animal experiments. We also offer an experimental integration of [DeepPoseKit](https://github.com/jgraving/DeepPoseKit) networks (StackedDenseNet, StackedHourGlass) or LEAP. 
+
 All versions and networks trained with them worked fine within our tests. For installation of your pose estimation of choice, please also refer to the main GitHub pages of the original package. Links are below in each section.
 
 #### WE RECOMMEND USING DIFFERENT ENVIRONMENTS FOR EACH POSE ESTIMATION NETWORK PROVIDER!
 
 General tip: If you have not yet gone through the steps of installing tensorflow, a simple solution (if you are on windows and use anaconda environments) is to install the tensorflow version of choice by simply using:
+
+
+Using [SLEAP](https://github.com/murthylab/sleap):
+
+Due to SLEAP's dependencies, we recommend to install DLStream on top of SLEAP rather then the other way around. We had reports of conflicting versions of OpenCV that get resolved by this.
+
+```
+pip install sleap
+```
+
+Installing Tensorflow (necessary for DLC, DPK, DLC-Live):
 
 ```
 conda install tensorflow-gpu==VERSION.NUMBER
@@ -55,7 +67,7 @@ If you want to use DeepPoseKit derived networks (meaning networks trained and ex
 pip install deepposekit
 ```
 
-Using the originial DeepLabCut:
+Using the original DeepLabCut:
 
 [Here](https://github.com/AlexEMG/DeepLabCut/blob/master/docs/installation.md) is a full instruction by DeepLabCut,
 but we will provide a short version/checklist below.
@@ -81,14 +93,19 @@ The latter also provides a great overview of the whole process with the previous
 
 The easiest way of installing DeepLabStream would be the following:
 
-*(Make sure that you are working in the same environment that you installed DeepLabCut in!)*
+*(Make sure that you are working in the same environment that you installed your pose estimation provider of choice in!)*
 
 ```bash
 git clone https://github.com/SchwarzNeuroconLab/DeepLabStream.git
 cd DeepLabStream
 pip install -r requirements.txt
 ```
-You still need to install DeepPoseKit, DLC-live or DLC including tensorflow on top of this!
+You still need to install DeepPoseKit, DLC-live or DLC including tensorflow on top of this! For SLEAP it is recommended to install first SLEAP and then DLStream. If you did not do this reinstalling OpenCV should solve the issue:
+
+```
+pip install opencv-python==3.4.5.20
+pip install opencv-contrib-python==4.4.0.46
+```
 
 #### Config editing
 
@@ -105,11 +122,22 @@ You need to modify the DeepLabStream config in `settings.ini`  after installatio
 2. Change the variables in the `[Pose Estimation]` portion of the config to select your network choice 
 
 
-    - MODEL_ORIGIN = possible origins are `DLC`, `DLC-LIVE`, `MADLC`, `DEEPPOSEKIT`
-    - MODEL_PATH = The full path to the exported model (DLC-LIVE, DEEPPOSEKIT) or folder of your DLC installation (see below)
+    - MODEL_ORIGIN = possible origins are `DLC`, `DLC-LIVE`, `MADLC`, `DEEPPOSEKIT` and `SLEAP`
+    - MODEL_PATH = 
+
+            - The full path to the exported model (`DLC-LIVE`, `DEEPPOSEKIT`)
+
+            - folder of your DLC installation (see below)
+
+            - `SLEAP` the path to the folder of the model or models that you want to use:
+
+                - `single instance tracking`: D:\SLEAP\2animal_diffcolor\models\210210_132803.single_instance.1227
+
+                - `multiple instance tracking`: D:\SLEAP\example_data\models\baseline_model.centroids, D:\SLEAP\example_data\models\baseline_model.topdown
+
     - MODEL_NAME = Name of the model you want to use. Only necessary for original DLC and for benchmarking.
-    - ALL_BODYPARTS = used in DLC-LIVE and DeepPoseKit for now to create posture (has to be in right order!);
-       if left empty or to short,  auto-naming will be enabled in style bp1, bp2 ...
+    - ALL_BODYPARTS = used in DLC-LIVE, DeepPoseKit and SLEAP for now to create posture (has to be in right order!);
+       if left empty or to short,  auto-naming will be enabled in style bp0, bp1 ...
 
 For original DLC and early DLStream versions:
 
