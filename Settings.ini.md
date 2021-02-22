@@ -36,20 +36,26 @@ If STREAMING_SOURCE= video: The video specified in VIDEO_PATH will be used a sim
 ### [Pose Estimation] for versions > v1.2:
 
 
-#### MODEL_ORIGIN = possible origins are `DLC`, `DLC-LIVE`, `MADLC`, `DEEPPOSEKIT`
+#### MODEL_ORIGIN = possible origins are `DLC`, `DLC-LIVE`, `MADLC`, `DEEPPOSEKIT`, `SLEAP`
 
 This setting will change what pose estimation network source DLStream is expecting. The standard way is DLC, all other options are currently a beta release! See [Installation & Testing](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-&-Testing) to see further details on integrating other network sources into DLStream!
 Note: The distinction between maDLC and DLC is if you have trained a multiple animal network, not if you are using the newest version of DLC!
 
-#### MODEL_PATH = The full path to the exported model (DLC-LIVE, DEEPPOSEKIT) or folder of your DLC installation (see DLC_PATH)
+#### MODEL_PATH = The full path to the exported model (DLC-LIVE, DEEPPOSEKIT) or folder of your DLC installation (see DLC_PATH) or folder of your SLEAP models
 
 For standard DLC (and maDLC) please continue to use the Deeplabcut/deeplabcut folder within your DLC installation path (not the model folder). For any exported model (DPK, DLC-LIVE etc.) please use the direct path to the model. 
+
+For SLEAP enter the path to the folder (SLEAP will autodetect the model file within):
+
+      For single instance tracking models: e.g. D:\SLEAP\2animal_diffcolor\models\210210_132803.single_instance.1227
+
+      For multiple instance tracking models (seperate both folder by a ","): e.g. D:\SLEAP\example_data\models\baseline_model.centroids, D:\SLEAP\example_data\models\baseline_model.topdown
 
 #### MODEL_NAME = Name of the model you want to use. 
 
 For standard DLC and maDLC it is necessary to specify the name of the model. Additionally this parameter will be used for benchmarking.
 
-#### ALL_BODYPARTS = used in DLC-LIVE and DeepPoseKit for now to create posture (has to be in right order!); if left empty or too short,  auto-naming will be enabled in style bp1, bp2 ...
+#### ALL_BODYPARTS = used in DLC-LIVE ,DeepPoseKit and SLEAP for now to create posture (has to be in right order!); if left empty or too short,  auto-naming will be enabled in style bp1, bp2 ...
 
 Current DLC-Live and DPK models do not export body part names, which are necessary for DLStream postures. Therefore the pose estimation will be converted with this parameter. Note that incomplete naming will result in auto-naming (bp1, bp2...)
 
@@ -119,3 +125,46 @@ This is an experimental setting in line with the above `Stream` setting. It allo
 #### PORT = 5555
 
 Specifiy the port for the ipwebcam, that is used to connect both computers. See [SmoothStream](https://github.com/CT83/SmoothStream) for additional details, how to set this up.
+
+#### ANIMALS_NUMBER = 1
+
+For multiple animal experiments you will need to change this value to the maximum number of animals that your pose estimation will track.
+
+#### CROP = False
+
+If set to TRUE the parameters CROP_X and CROP_Y can be used specifiy the x and y coordinates for cropping the camera frame to the relevant part of the stream. This can result in increased performance. Example: CROP_X = 0, 50 CROP_Y = 0, 50
+
+### [Pose Estimation]
+
+#### FLATTEN_MA = FALSE
+
+Will flatten any multiple animal pose estimation (SLEAP, maDLC) to generate a instance-free merged skeleton. This can be used to use single animal experiments without the need to customize them into multiple animal experiments, but is mainly for debugging.
+
+#### SPLIT_MA = FALSE
+
+This will split flat skeletons (e.g. from 2 different colored single instance tracking in SLEAP or DLC) into seperate instances for use in multiple animal experiments. We recommend to use this setting if you want to start multiple animal experiments with such models. However splitting can only be done in equal parts (each animal getting the same amount of bodyparts) and would fail when additional user-defined labels where set.
+
+#### HANDLE_MISSING = skip
+
+handles missing bodyparts (NaN values) by selected method:
+
+    If HANDLE_MISSING is skip: the complete skeleton is removed (default);
+
+    If HANDLE_MISSING is null: the missing coordinate is set to 0.0, not recommended for experiments
+     where continuous monitoring of parameters is necessary.
+
+    If HANDLE_MISSING is pass: the missing coordinate is left NaN. This is useful to keep identities, but can yield
+        unexpected results down the line if NaN values are not caught.
+
+    If HANDLE_MISSING is reset: the whole skeleton is set to NaN. This is useful to keep identities, but can yield
+        unexpected results down the line if NaN values are not caught.
+
+Missing skeletons will not be passed to the experiment, while resetting coordinates might lead to false results returned
+    by triggers. Our current default is skipping/removing incomplete skeletons completely, but if you are only interested in a limited number of the tracked body parts, we recommend handling any NaN values during the experiment or trigger.
+
+
+### [Video]
+
+#### REPEAT_VIDEO = True
+
+Will repeat videos in an endless loop when selected as camera source until DLStream is manually stopped. If it is set to False, DLStream will stop automatically if the end of the video was reached.
