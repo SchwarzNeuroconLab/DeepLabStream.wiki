@@ -1,8 +1,16 @@
-# Realtime Multiple Animal pose estimation
+# Real-time, closed-loop Multiple Animal pose estimation
+
+### Disclaimer: Multiple Animal Experiments need to be custom designed for now. 
+
+There is an example experiment and trigger (`ExampleSocialInteractionExperiment` and `SocialInteractionTrigger`) available.
+
+Go to the general design tutorial to learn how to [design](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/My-first-experiment) or [adapt](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Adapting-an-existing-experiment-to-your-own-needs) experiments to your own needs.
+
+The necessary steps to upgrade your DLStream experience to real-time, closed-loop multiple animal experiments are written below!
 
 ## Full integration with SLEAP
 
-Thanks to a great collaboration with the authors from [SLEAP](https://github.com/murthylab/sleap), which is available as a preprint on [BioRxiv](https://www.biorxiv.org/content/10.1101/2020.08.31.276246v1)! We can now offer full integration of multiple animal (mA) experiments in DLStream.
+Thanks to a great collaboration with the authors from [SLEAP](https://github.com/murthylab/sleap), which is available as a preprint on [BioRxiv](https://www.biorxiv.org/content/10.1101/2020.08.31.276246v1), we can now offer full integration of multiple animal (mA) experiments in DLStream.
 
 ## Previous Approach
 
