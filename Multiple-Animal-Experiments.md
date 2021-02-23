@@ -12,6 +12,8 @@ The necessary steps to upgrade your DLStream experience to real-time, closed-loo
 
 Thanks to a great collaboration with the authors from [SLEAP](https://github.com/murthylab/sleap), which is available as a preprint on [BioRxiv](https://www.biorxiv.org/content/10.1101/2020.08.31.276246v1), we can now offer full integration of multiple animal (mA) experiments in DLStream.
 
+[How to install DLStream and SLEAP](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Installation-&-Testing)
+
 ## 2nd Disclaimer
 
 Identity tracking is currently only possible with animals of different appearance (e.g. with different fur color) that can be tracked by regular models (e.g. from DLC-Live). We already included some mA pose estimation capability with an experimental integration of maDLC ,DeepPoseKit and our own deprecated mA tracker. However, in mA pose estimation, the identity between frames is not conserved without further computation. So far, this was possible using post-processing steps (see maDLC, id-Tracker.ai, SLEAP) that would take several frames into the past (and sometime the "future) into account. A luxury that "real-time" tracking does not always have. As soon as this is available, we will integrate it into DLStream. So stay tuned for the next release.
@@ -23,7 +25,9 @@ Identity tracking is currently only possible with animals of different appearanc
 Please refer to [the official guides](https://github.com/murthylab/sleap) on how to set up and train these models. 
 
 In `settings.ini` change the following parameters:
-This is an example for the example dataset provided by SLEAP. Please use your own model paths and body part names according to your model.
+
+This is an example for the dataset provided by [SLEAP](https://github.com/murthylab/sleap-datasets).
+Please use your own model paths and body part names.
 ````
 [Pose Estimation]
 MODEL_ORIGIN = SLEAP
