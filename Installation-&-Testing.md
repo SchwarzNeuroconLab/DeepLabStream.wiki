@@ -206,6 +206,12 @@ Very important note: **with this generic camera mode you will not be able to use
 
 If you wish to use a generic webcam connected to a computer on your network (rather than directly on your DLStream computer), you can use the `[IPWEBCAM]` section to configure this. We are using the [SmoothStream](https://github.com/CT83/SmoothStream) code as a basis. So you will need to setup your webcam on the sending computer using their repo. Note, that this will most likely result in a framerate drop due to network traffic and is not recommended. `IPWEBCAM = True` will overwrite any other camera input, but not video.
 
+You will need to install `pyzmq` in your DLStream environment.
+
+```
+pip install pyzmq==20.0.0
+```
+
 #### Prerecorded Video support
 
 If you wish to use a prerecorded Video as input for DLStream, you can use the setting parameters in the `[Video]` section for it. Note, that `VIDEO = True` will overwrite any camera input.
