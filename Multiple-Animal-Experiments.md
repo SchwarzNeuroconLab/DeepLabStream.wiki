@@ -12,17 +12,13 @@ The necessary steps to upgrade your DLStream experience to real-time, closed-loo
 
 Thanks to a great collaboration with the authors from [SLEAP](https://github.com/murthylab/sleap), which is available as a preprint on [BioRxiv](https://www.biorxiv.org/content/10.1101/2020.08.31.276246v1), we can now offer full integration of multiple animal (mA) experiments in DLStream.
 
-## Current Approach
+## 2nd Disclaimer
 
-Previously this was only possible with animals of different appearance (e.g. with different fur color) that can be tracked by regular models (e.g. from DLC-Live). We already included some mA pose estimation capability with an experimental integration of maDLC ,DeepPoseKit and our own deprecated mA tracker. However, in mA pose estimation, the identity between frames is not conserved without further computation. So far, this was possible using post-processing steps (see maDLC, id-Tracker.ai, SLEAP) that would take several frames into the past (and sometime the "future) into account. A luxury that "real-time" tracking does not always have.
-
-So stay tuned for the full release!
+Identity tracking is currently only possible with animals of different appearance (e.g. with different fur color) that can be tracked by regular models (e.g. from DLC-Live). We already included some mA pose estimation capability with an experimental integration of maDLC ,DeepPoseKit and our own deprecated mA tracker. However, in mA pose estimation, the identity between frames is not conserved without further computation. So far, this was possible using post-processing steps (see maDLC, id-Tracker.ai, SLEAP) that would take several frames into the past (and sometime the "future) into account. A luxury that "real-time" tracking does not always have. As soon as this is available, we will integrate it into DLStream. So stay tuned for the next release.
 
 ## How to use multiple animal pose estimation in DLStream?
 
 #### 1. The easiest way to get a fully functional real-time mA experiment is by using the newest SLEAP models.
-
-##### ID tracking will be released soon! 
 
 Please refer to [the official guides](https://github.com/murthylab/sleap) on how to set up and train these models. 
 
