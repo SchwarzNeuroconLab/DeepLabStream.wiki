@@ -29,14 +29,11 @@ In short, you need to be able to run DeepLabCut/DeepPoseKit/SLEAP on your system
 
 DeepLabStream was originally designed with [DeepLabCut v1.11](https://github.com/AlexEMG/DeepLabCut/blob/1.11/docs/installation.md) in mind and also works with newer versions (e.g. maDLC), but for the ease of installation and comparability we recommend [DLC-LIVE](https://github.com/DeepLabCut/DeepLabCut-live) if you want a simple setup using DLC based networks and [SLEAP](https://github.com/murthylab/sleap) if you are interested in multiple animal experiments. We also offer an experimental integration of [DeepPoseKit](https://github.com/jgraving/DeepPoseKit) networks (StackedDenseNet, StackedHourGlass) or LEAP. 
 
-All versions and networks trained with them worked fine within our tests. For installation of your pose estimation of choice, please also refer to the main GitHub pages of the original package. Links are below in each section.
+All versions and networks trained with them worked fine within our tests (12/2020). For installation of your pose estimation of choice, please also refer to the main GitHub pages of the original package. Links are below in each section.
 
 #### WE RECOMMEND USING DIFFERENT ENVIRONMENTS FOR EACH POSE ESTIMATION NETWORK PROVIDER!
 
-General tip: If you have not yet gone through the steps of installing tensorflow, a simple solution (if you are on windows and use anaconda environments) is to install the tensorflow version of choice by simply using:
-
-
-Using [SLEAP](https://github.com/murthylab/sleap):
+#### Using [SLEAP](https://github.com/murthylab/sleap):
 
 Due to SLEAP's dependencies, we recommend to install DLStream on top of SLEAP rather then the other way around. We had reports of conflicting versions of OpenCV that get resolved by this.
 
@@ -45,14 +42,7 @@ pip install sleap==1.1.0a10
 ```
 You will need at least this version for DLStream, once the full release of SLEAP 1.1 is done, use the new version.
 
-Installing Tensorflow (necessary for DLC, DPK, DLC-Live):
-
-```
-conda install tensorflow-gpu==VERSION.NUMBER
-```
-This will install tensorflow alongside with CUDA and cudnn (which are necessary to use tensorflow with your GPU) inside the environment. Be aware that not all pose estimation network providers have the same tensorflow requirements, so installing them in seperate environments will save you alot of headaches...
-
-Using [DeepLabCut-Live](https://github.com/DeepLabCut/DeepLabCut-live):
+#### Using [DeepLabCut-Live](https://github.com/DeepLabCut/DeepLabCut-live):
 
 If you want to use DLC-Live based networks (meaning networks exported to work with DLC-Live) please install the dlclive package along with tensorflow:
 
@@ -60,7 +50,7 @@ If you want to use DLC-Live based networks (meaning networks exported to work wi
 pip install deeplabcut-live
 ```
 
-Using [DeepPoseKit](https://github.com/jgraving/DeepPoseKit):
+#### Using [DeepPoseKit](https://github.com/jgraving/DeepPoseKit):
 
 If you want to use DeepPoseKit derived networks (meaning networks trained and exported by DeepPoseKit: StackedDenseNet, StackedHourGlass or LEAP) please install the deepposekit package along with tensorflow:
 
@@ -68,7 +58,15 @@ If you want to use DeepPoseKit derived networks (meaning networks trained and ex
 pip install deepposekit
 ```
 
-Using the original DeepLabCut:
+#### Installing Tensorflow (necessary for DLC, DPK, DLC-Live):
+
+General tip: If you have not yet gone through the steps of installing tensorflow, a simple solution (if you are on windows and use anaconda environments) is to install the tensorflow version of choice by simply using:
+```
+conda install tensorflow-gpu==VERSION.NUMBER
+```
+This will install tensorflow alongside with CUDA and cudnn (which are necessary to use tensorflow with your GPU) inside the environment. Be aware that not all pose estimation network providers have the same tensorflow requirements, so installing them in seperate environments will save you alot of headaches...
+
+#### Using the original DeepLabCut:
 
 [Here](https://github.com/AlexEMG/DeepLabCut/blob/master/docs/installation.md) is a full instruction by DeepLabCut,
 but we will provide a short version/checklist below.
@@ -90,9 +88,9 @@ Otherwise, skip this step;
 or [this](https://towardsdatascience.com/installing-tensorflow-with-cuda-cudnn-and-gpu-support-on-windows-10-60693e46e781) (Windows) manual. 
 The latter also provides a great overview of the whole process with the previous six steps.
 
-### DeepLabStream installation
+### DeepLabStream (DLStream) installation
 
-The easiest way of installing DeepLabStream would be the following:
+The easiest way of installing `DLStream` would be the following:
 
 *(Make sure that you are working in the same environment that you installed your pose estimation provider of choice in!)*
 
@@ -101,14 +99,32 @@ git clone https://github.com/SchwarzNeuroconLab/DeepLabStream.git
 cd DeepLabStream
 pip install -r requirements.txt
 ```
-You still need to install DeepPoseKit, DLC-live or DLC including tensorflow on top of this! For SLEAP it is recommended to install first SLEAP and then DLStream. If you did not do this reinstalling OpenCV should solve the issue:
+
+#### If you want to create a new environment (we recommend using [Anaconda](https://docs.anaconda.com/anaconda/user-guide/getting-started/)) for `DLStream`. Just use in an anaconda prompt:
 
 ```
+conda create -n dlstream python=3.6
+pip install -r requirements.txt
+```
+*You can change "dlstream" in `conda create -n dlstream python=3.6` with a different name. If you are planning to test/use multiple pose estimation provider, we recommend a naming scheme like this to avoid confusion:* 
+
+- *SLEAP: dlstream_sleap*
+
+- *DLC/DLC-Live: dlstream_dlc*
+
+- *DPK: dlstream_dpk*
+
+In this case, you still need to install `DeepPoseKit`, `DLC-live` or `DLC` including tensorflow on top of this! 
+
+For `SLEAP` it is recommended to install first `SLEAP` and then `DLStream`. If you did not do this reinstalling OpenCV should solve the issue:
+
+```
+pip uninstall opencv-python-headless
+pip uninstall opencv-python
 pip install opencv-python==3.4.5.20
-pip install opencv-contrib-python==4.4.0.46
 ```
 
-#### Config editing
+### Config editing
 
 You need to modify the DeepLabStream config in `settings.ini`  after installation to specify with which model it will work.
 
@@ -120,6 +136,7 @@ You need to modify the DeepLabStream config in `settings.ini`  after installatio
     - OUTPUT_DIRECTORY - folder for data and video output
     - CAMERA_SOURCE - if you are not using RealSense or Basler cameras, you need to choose the correct source for your camera manually. It should be recognized by openCV.
     - STREAMING_SOURCE - you can use "camera", "ipwebcam" or "video" to select your input source
+
 2. Change the variables in the `[Pose Estimation]` portion of the config to select your network choice 
 
 
