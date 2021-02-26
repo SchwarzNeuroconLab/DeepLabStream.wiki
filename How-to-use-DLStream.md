@@ -14,13 +14,13 @@ To start working with DeepLabStream, press the `Start Stream` button. It will ac
 
 ![Stream](https://user-images.githubusercontent.com/44863941/91173024-7008b080-e6dd-11ea-84b0-b05ac408d9a2.png)
 
-After that you can `Start Analysis` to start DeepLabCut and receive a pose estimations for each frame, or, additionally, you can `Start Recording` to record a
+After that you can `Start Analysis` to start pose estimation and receive a pose estimations for each frame, or, additionally, you can `Start Recording` to record a
 video of the current feed (visible in the stream window). You will see your current video timestamp (counted in frames) and FPS after you pressed the `Start Analysis` button.
 
 ![Analisys](https://user-images.githubusercontent.com/44863941/91173049-7ac34580-e6dd-11ea-80b6-ad56cb9cf22c.png)
 
 As you can see, we track three points that represent three body parts of the mouse - nose, neck and tail root.
-Every single frame where the animal was tracked is outputted to the dataframe, which would create a .csv file after the analysis is finished.
+Every single frame where the animal was tracked is saved to the dataframe, which would create a .csv file after the analysis is finished.
 
 After you finish with tracking and/or recording the video, you can stop either function by specifically pressing on corresponding "stop" button
 (so, `Stop Analysis` or `Stop Recording`) or you can stop the app and refresh all the timing at once, by pressing `Stop Streaming` button.
