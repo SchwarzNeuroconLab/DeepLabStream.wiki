@@ -1,5 +1,7 @@
 This guide will explain how to adapt an already existing experiment (incl. all protocols) to your own needs. As a basis, we will use the optogenetic experiment from our own Lab, where we stimulated mice injected with the CalLight system upon head direction dependent movement.
 
+Check out the [Out-of-the-Box](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-Overview) section to get an idea what triggers/stimulations and experiments are already available.
+
 If you are interested in designing your own optogenetic experiment based on animal behavior, this is a good point to start!
 
 For this experiment to work, you will need a NI DAQ Board or any other Python controlled digital modulation for your laser. I will mark the lines where your own device control has to be added or adapted.
@@ -187,8 +189,10 @@ That's it. Easy isn't it? You can add any `Trigger` and it will work the same wa
 
 ## Stimulation
 
-This is where you will need to adjust the code to your own setup. The function `laser_switch()` from `/experiments/stimulation.py` is using the nidaqmx library to interact with the NI DAQ board in our own setup. If you have a similiar board, you can use the provided modules `DigitalModDevice` and `AnalogModDevice` to modulate any device connected to your DAQ board either digital (TTL) or analog. The only thing you need is the port reference.
+This is where you will need to adjust the code to your own setup. The function `laser_switch()` from `/experiments/custom/stimulation.py` is using the nidaqmx library to interact with the NI DAQ board in our own setup. If you have a similiar board, you can use the provided modules `DigitalModDevice` and `AnalogModDevice` to modulate any device connected to your DAQ board either digital (TTL) or analog. The only thing you need is the port reference.
 
 The `laser_switch()` function is using the `DigitalModDevice` class to switch the laser on and off by sending TTL signals to our laser remote. Depending on your system the necessary implementation might change. We provided several different option to use for digital modulation. Mind though, that some protocols (e.g. frequency stimulation) might need the ongoing "attention" of DLSTream to toggle the laser, this would be a good use of the stimulation processes!
+
+You can also utilize Raspberry Pi or Arduino boards for GPIO control. Check out the relevant [section](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Out-Of-The-Box:-What-Stimulations-are-available%3F) in the wiki.
 
 Do you have any further questions? Ask us in the [Issue](https://github.com/SchwarzNeuroconLab/DeepLabStream/issues) page!
