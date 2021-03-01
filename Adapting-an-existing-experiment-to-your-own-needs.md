@@ -6,9 +6,9 @@ For this experiment to work, you will need a NI DAQ Board or any other Python co
 
 Let's Start by reminding ourselfs of what a functioning experiment needs to have in DLStream:
 
-1. We need an experiment (found in `/experiments/experiments.py`)
-2. We need a trigger (found in `/experiments/triggers.py`)
-3. We need a stimulation (found in `/experiments/stimulation.py`)
+1. We need an experiment (found in `/experiments/custom/experiments.py`)
+2. We need a trigger (found in `/experiments/custom/triggers.py`)
+3. We need a stimulation (found in `/experiments/custom/stimulation.py`)
 (4. We need a stimulation process if our stimulation requires the continues attention of DLStream (found in `/experiments/stimulation.py`))
 Note: In the optogenetic experiment, we are using the versatility of a DAQ board sending out a digital signal (TTL) and a laser remote control, which are taking over the necessary "attention" in step 4. So we can concentrate on the first three.
 
