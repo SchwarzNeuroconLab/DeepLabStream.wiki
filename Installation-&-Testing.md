@@ -38,9 +38,9 @@ All versions and networks trained with them worked fine within our tests (12/202
 Due to SLEAP's dependencies, we recommend to install DLStream on top of SLEAP rather then the other way around. We had reports of conflicting versions of OpenCV that get resolved by this.
 
 ```
-pip install sleap==1.1.0a10
+pip install sleap==1.1.0
 ```
-You will need at least this version for DLStream, once the full release of SLEAP 1.1 is done, use the new version.
+You will need at least this version for DLStream, however we recommend using the latest stable version.
 
 #### Using [DeepLabCut-Live](https://github.com/DeepLabCut/DeepLabCut-live):
 
