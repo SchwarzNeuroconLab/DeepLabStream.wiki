@@ -8,6 +8,11 @@ Go to the general design tutorial to learn how to [design](https://github.com/Sc
 
 The necessary steps to upgrade your DLStream experience to real-time, closed-loop multiple animal experiments are written below!
 
+## Using two animals with different fur color and online SiMBA classification:
+
+See the [Advanced Behavior Classification](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Advanced-Behavior-Classification) section for further information how to integrate SiMBA classification into DLStream experiments. To get started with SiMBA classification, please refer to the main source: [SiMBA](https://github.com/sgoldenlab/simba) and [preprint](https://www.biorxiv.org/content/10.1101/2020.04.19.049452v2)
+
+
 ## Full integration with SLEAP (pre-release Version)
 
 Thanks to a great collaboration with the authors from [SLEAP](https://github.com/murthylab/sleap), which is available as a preprint on [BioRxiv](https://www.biorxiv.org/content/10.1101/2020.08.31.276246v1), we can now offer full integration of multiple animal (mA) experiments in DLStream.
