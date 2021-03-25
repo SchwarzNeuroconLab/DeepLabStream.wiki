@@ -70,7 +70,11 @@ TRIGGER = 5
 
 ### Currently we only support the standard 14 bp two animal pose estimation from SiMBA. Read the section [Multiple Animal Experiments in DLStream](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Multiple-Animal-Experiments) if you are using identically looking animals for this. In the future we will update the available modes.
 
-For information how to generate an unsupervised classifier using SiMBA, please refer to their official guidelines: [SiMBA](https://github.com/sgoldenlab/simba).
+### Also note that we are working together with the SiMBA developers to provide new "real-time" optimized feature extraction scripts that will further enhance SiMBA performance in DLStream! The feature extraction is currently the bottle-neck of SiMBA-based classification, so stay tuned!
+
+> If you are interested in using your own feature extraction script, get in touch!
+
+For information how to generate a supervised classifier using SiMBA, please refer to their official guidelines: [SiMBA](https://github.com/sgoldenlab/simba).
 
 SiMBA classifiers can be further optimized using [pure-predict](https://github.com/Ibotta/pure-predict) which lowers classification time even further.
 
@@ -87,7 +91,7 @@ if __name__ == "__main__":
 and run the script within your DLStream environment. It will save the pure-SiMBA Classifier in the same folder as the original with a `_pure` suffix.
 Then follow the above general setup guidelines.
 
-SiMBA classification is a binary classification, so it will output the probability of it's classification. Using the `THRESHOLD` parameter, you can decide the threshold for a positive detection. This can also be adapted in the experiment.
+SiMBA classification is a binary classification, so it will output the probability of its classification. Using the `THRESHOLD` parameter, you can decide the threshold for a positive detection. This can also be adapted in the experiment.
 
 ````
 [Classification]
@@ -146,7 +150,8 @@ class BsoidClassBehaviorPoolTrigger:
         self._debug = debug
         self._skeleton = None
         self._time_window_len = TIME_WINDOW
-        self.feat_extractor = BsoidFeatureExtractor(self._time_window_len)
+        ## Feature extraction is done in the classification pool
+        self.feat_extractor = None 
         self._time_window = deque(maxlen=self._time_window_len)
 
     def fill_time_window(self, skeleton):
@@ -166,26 +171,14 @@ class BsoidClassBehaviorPoolTrigger:
         :return: response, a tuple of result (bool) and response body
         Response body is used for plotting and outputting results to trials dataframes
         """
-        self.fill_time_window(skeleton)
-        # self._time_window.append(temp_feature)
-        # self._time_window = temp_feature
-        f_extract_output = None
+                self.fill_time_window(skeleton)
+
         """Checks if necessary time window was collected and passes it to classifier"""
         if len(self._time_window) == self._time_window_len:
-            start_time = time.time()
-            f_extract_output = self.feat_extractor.extract_features(self._time_window)
-            end_time = time.time()
-            if self._debug:
-                print(
-                    "Feature extraction time: {:.2f} msec".format(
-                        (end_time - start_time) * 1000
-                    )
-                )
-        if f_extract_output is not None:
             self._feature_id += 1
-            self._process_pool.pass_features(
-                (f_extract_output, self._feature_id), debug=self._debug
-            )
+            self._process_pool.pass_time_window(
+                (self._time_window, self._feature_id), debug=self._debug
+            ) #<---- the time_window will be passed to the parallel process pool where feature extraction and classification happen
             # check if a process from the pool is done with the result
         clf_result, feature_id = self._process_pool.get_result(debug=self._debug)
         if clf_result is not None:
@@ -224,11 +217,12 @@ class BsoidClassBehaviorPoolTrigger:
 The corresponding experiment can be found in `DeepLabStream/experiments/custom/experiments.py` and is called `SimbaBehaviorPoolExperiment`:
 It follows the same principle as any other experiment, except one detail. It initiates a `ProcessPool` that runs classifiers in parallel, rather than the usual approach.
 
+> The same experiment works with pure-SIMBA
+
 See below for the complete example:
 
 > The same principle is true for the B-SOID version.
 
-> The pure-SIMBA version is called `PureSimbaBehaviorPoolExperiment`
 ````
 
 class SimbaBehaviorPoolExperiment:
@@ -243,7 +237,7 @@ class SimbaBehaviorPoolExperiment:
         """Classifier process and initiation of behavior trigger"""
         self.experiment_finished = False #<---- Initiate the ClassifierPool
         self._process_experiment = ExampleProtocolProcess()
-        self._process_pool = SimbaProcessPool(POOL_SIZE) #<---- Initiate the ClassifierPool
+        self._process_pool = FeatSimbaProcessPool(POOL_SIZE) #<---- Initiate the Classifier & Feature extraction Pool
         # pass classifier to trigger, so that check_skeleton is the only function that passes skeleton
         # initiate in experiment, so that process can be started with start_experiment
         self._behaviortrigger = SimbaThresholdBehaviorPoolTrigger(
