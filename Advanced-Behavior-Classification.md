@@ -70,6 +70,11 @@ TRIGGER = 5
 
 ### Currently we only support the standard 14 bp two animal pose estimation from SiMBA. Read the section [Multiple Animal Experiments in DLStream](https://github.com/SchwarzNeuroconLab/DeepLabStream/wiki/Multiple-Animal-Experiments) if you are using identically looking animals for this. In the future we will update the available modes.
 
+> If you are not using the same pose estimation network for both applications, make sure that the body parts are in the same order!
+> 
+> For SiMBA 14 bp: Ear_left_1, Ear_right_1, Nose_1, Center_1, Lat_left_1, Lat_right_1, Tail_base_1, Ear_left_2, Ear_right_2, Nose_2, Center_2, Lat_left_2, Lat_right_2, Tail_base_2
+> Remember that you can use the same training data (labelled images) to train pose estimation networks that are optimized for "real-time" inference speed.
+
 ### Also note that we are working together with the SiMBA developers to provide new "real-time" optimized feature extraction scripts that will further enhance SiMBA performance in DLStream! The feature extraction is currently the bottle-neck of SiMBA-based classification, so stay tuned!
 
 > If you are interested in using your own feature extraction script, get in touch!
