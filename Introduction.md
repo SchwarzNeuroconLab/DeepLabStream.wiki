@@ -234,34 +234,7 @@ Look at the [MyFirstExperiment tutorial](https://github.com/SchwarzNeuroconLab/D
 
 ### Testing experiments offline
 
-To test your design, we recommend using `VideoAnalyzer.py`. It will give you an idea of the feasibility of your design.
-Within  `/utils`  we implemented an offline testing script `VideoAnalyzer.py` that enables experiment tests using prerecorded videos. 
-
-
-As an example: You can run the `ExampleExperiment` on any video by simply inserting the path of the video into `settings.ini`:
-```
-[Video]
-VIDEO_SOURCE = FullVideoPath.avi
-``` 
-Then run `VideoAnalyzer.py` the same as you would run `app.py` (Note: `VideoAnalyzer.py` does not offer a GUI).
-
-To test your own experiments, you have to import your custom `ExperimentClass` like this:
-```
-# add it to the import line
-    from experiments.experiments import ExampleExperiment, YourExperiment
-``` 
-and change the following line to create an instance of that experiment:
-```
-# old line:
-    experiment = ExampleExperiment()
-# new line:
-    experiment = YourExperiment()
-``` 
-
-If you want to run the DeepLabStream posture detection on a prerecorded video without running an experiment just set the `experiment_enabled` to `False`.
-A video of your offline test will be saved if `video_output` is set `True` (default = `True`). As usual all experimental data will be exported in a .csv file.
-
-Note: `VideoAnalyzer.py` is not build to quickly analyze videos, but is specifically build to show the result immediately as a "live" stream.
+To test your design, you can use prerecorded videos. Just add the full path to the video in the settings.ini and set the camera source to "video". Then, using the app, you can run DLStream just like a live stream. No worries, the video will loop by default, so you can use short sections if you are particularly interested in a specific aspect.
 
 ## Concluding remarks
 
